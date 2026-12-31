@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/ex2AiMessageTypes/pom.xml" />
         <option value="$PROJECT_DIR$/ex1SimpleChatClient/pom.xml" />
+        <option value="$PROJECT_DIR$/ex3PromptTemplate/pom.xml" />
       </list>
     </option>
   </component>

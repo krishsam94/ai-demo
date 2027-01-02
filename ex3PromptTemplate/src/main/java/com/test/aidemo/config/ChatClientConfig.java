@@ -1,14 +1,21 @@
 package com.test.aidemo.config;
 
+import com.test.aidemo.advisors.TokenCountAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.prompt.ChatOptions;
+import org.springframework.ai.ollama.api.OllamaChatOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.List;
 
 @Configuration
 public class ChatClientConfig {
     @Bean
     public ChatClient getChatClient(ChatClient.Builder builder) {
+        var chatOptions = OllamaChatOptions.builder()
+                .temperature(0.8);
         return builder
                 .defaultSystem("""
                         You are an internal HR assistant. Your role is to help\\s
@@ -18,7 +25,8 @@ public class ChatClientConfig {
                         kindly inform them that you can only assist with queries related to\\s
                         HR policies.
                         """)
-                .defaultAdvisors(new SimpleLoggerAdvisor())
+                .defaultAdvisors(List.of(new SimpleLoggerAdvisor(), new TokenCountAdvisor()))
+                .defaultOptions(chatOptions)
                 .build();
     }
 }
